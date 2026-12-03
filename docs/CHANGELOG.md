@@ -1,0 +1,1 @@
+﻿- Verified foreign key cascade and restrict behaviors in MySQL 8.0
