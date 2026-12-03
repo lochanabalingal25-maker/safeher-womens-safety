@@ -5,3 +5,6 @@
 
 ## Database Normalization (BCNF)
 Separated lookup attributes into states_ut, reporting_years, severity_levels, and crime_categories to eliminate transitive dependencies.
+
+## Operational Tables
+Added users, trusted_contacts, sos_alerts, and self_defense_guides with ON DELETE CASCADE and RESTRICT constraints.
