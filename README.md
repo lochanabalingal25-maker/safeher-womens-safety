@@ -13,3 +13,6 @@ Added users, trusted_contacts, sos_alerts, and self_defense_guides with ON DELET
 - GET /api/filters
 - GET /api/safety-score
 - GET /api/analytics/zones
+
+- POST /api/sos
+- GET/POST/DELETE /api/contacts
