@@ -8,3 +8,8 @@ Separated lookup attributes into states_ut, reporting_years, severity_levels, an
 
 ## Operational Tables
 Added users, trusted_contacts, sos_alerts, and self_defense_guides with ON DELETE CASCADE and RESTRICT constraints.
+
+## API Endpoints
+- GET /api/filters
+- GET /api/safety-score
+- GET /api/analytics/zones
