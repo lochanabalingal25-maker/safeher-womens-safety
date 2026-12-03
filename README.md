@@ -16,3 +16,6 @@ Added users, trusted_contacts, sos_alerts, and self_defense_guides with ON DELET
 
 - POST /api/sos
 - GET/POST/DELETE /api/contacts
+
+## Area Safety Score Formula
+Weighted calculation combining CCTV density per sqkm, police SLA response time, hotspot count, and time-of-day risk factor.
