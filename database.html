@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeHer | Database Management</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div>
+          <h1>SafeHer</h1>
+          <span>Smart Women's Safety Platform</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home & Safety Tools</a></li>
+        <li><a href="database.html" class="active">Database</a></li>
+        <li><a href="analysis.html">Analysis</a></li>
+        <li><a href="team.html">Team</a></li>
+      </ul>
+      <a href="index.html#sos-hub" class="btn-nav-sos" style="text-decoration:none;">🚨 SOS ALERT</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="database-header" style="padding-top:40px;">
+      <span class="hero-label">SAFEHER DBMS ARCHITECTURE</span>
+      <h1 class="page-heading">Database Management (MySQL 8.0+ BCNF)</h1>
+      <p>
+        Complete relational design powering SafeHer: 5 normalized analytical tables (BCNF) and 5 live operational tables for SOS alerts, trusted contacts, and risk zones.
+      </p>
+    </header>
+
+    <!-- 1. Entity Relationship Diagram -->
+    <section class="db-section">
+      <h2>1. Entity-Relationship (ER) Model</h2>
+      <p>Core entities and foreign-key relationships in <code>safeher_db</code>:</p>
+
+      <div class="er-diagram-grid">
+        <div class="er-entity">
+          <div class="er-entity-header"><span>states_ut</span><span>Entity 1</span></div>
+          <ul>
+            <li><span>state_id (INT)</span><span class="pk-tag">PK</span></li>
+            <li><span>state_name (VARCHAR)</span><span>UNIQUE</span></li>
+            <li><span>region_type (VARCHAR)</span><span>State/UT</span></li>
+            <li><span>zone (VARCHAR)</span><span>Region</span></li>
+          </ul>
+        </div>
+
+        <div class="er-entity">
+          <div class="er-entity-header"><span>crime_categories</span><span>Entity 2</span></div>
+          <ul>
+            <li><span>category_id (INT)</span><span class="pk-tag">PK</span></li>
+            <li><span>category_name (VARCHAR)</span><span>UNIQUE</span></li>
+            <li><span>severity_id (INT)</span><span class="fk-tag">FK</span></li>
+            <li><span>emergency_helpline</span><span>1091/112</span></li>
+          </ul>
+        </div>
+
+        <div class="er-entity">
+          <div class="er-entity-header"><span>safety_records</span><span>Fact Table</span></div>
+          <ul>
+            <li><span>record_id (INT)</span><span class="pk-tag">PK</span></li>
+            <li><span>state_id, year_id, category_id</span><span class="fk-tag">FK</span></li>
+            <li><span>reported_cases (INT)</span><span>Metric</span></li>
+            <li><span>cctv_density_per_sqkm</span><span>Metric</span></li>
+          </ul>
+        </div>
+
+        <div class="er-entity">
+          <div class="er-entity-header"><span>users & trusted_contacts</span><span>Live Ops</span></div>
+          <ul>
+            <li><span>user_id / contact_id</span><span class="pk-tag">PK</span></li>
+            <li><span>user_id (INT)</span><span class="fk-tag">FK</span></li>
+            <li><span>contact_name, relation</span><span>Guardian</span></li>
+            <li><span>phone_number (VARCHAR)</span><span>Alert</span></li>
+          </ul>
+        </div>
+
+        <div class="er-entity">
+          <div class="er-entity-header"><span>sos_alerts & danger_zones</span><span>Geo Ops</span></div>
+          <ul>
+            <li><span>sos_id / zone_id</span><span class="pk-tag">PK</span></li>
+            <li><span>user_id, state_id</span><span class="fk-tag">FK</span></li>
+            <li><span>latitude, longitude</span><span>DECIMAL</span></li>
+            <li><span>status / risk_score</span><span>ACTIVE</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Relational Schema -->
+    <section class="db-section">
+      <h2>2. Relational Schema & Normalization (BCNF)</h2>
+      <div class="content-card">
+        <ul style="padding-left:20px; line-height:1.8;">
+          <li><strong>states_ut(<u>state_id</u>, state_name, region_type, zone)</strong> — Eliminates transitive dependencies on state zone/type.</li>
+          <li><strong>reporting_years(<u>year_id</u>, safeher_phase, is_projection)</strong> — Separates timeline metadata from annual observations.</li>
+          <li><strong>severity_levels(<u>severity_id</u>, severity_name, priority_rank, target_response_sla_mins)</strong> — Normalizes SLA response targets by severity tier.</li>
+          <li><strong>crime_categories(<u>category_id</u>, category_name, <em>severity_id</em>, precaution_guideline, emergency_helpline)</strong> — Maps each crime type to its severity level and helpline.</li>
+          <li><strong>safety_records(<u>record_id</u>, <em>state_id</em>, <em>year_id</em>, <em>category_id</em>, reported_cases, avg_police_response_time_mins, safeher_sos_triggers_simulated, cctv_density_per_sqkm, identified_high_risk_hotspots)</strong> — Composite candidate key <code>(state_id, year_id, category_id)</code> ensures full BCNF compliance.</li>
+          <li><strong>Operational Tables:</strong> <code>users</code>, <code>trusted_contacts</code>, <code>sos_alerts</code>, <code>danger_zones</code>, and <code>self_defense_guides</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Sample & Live Database Records -->
+    <section class="db-section">
+      <div class="card-title-row">
+        <h2>3. Database Records (<code>safety_records</code> JOIN View)</h2>
+        <span id="db-connection-badge" class="db-pill">Loading records...</span>
+      </div>
+      <p>Displays live rows from MySQL when <code>server.js</code> is running, or fallback sample records offline:</p>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>State / UT</th>
+              <th>Zone</th>
+              <th>Year</th>
+              <th>Category</th>
+              <th>Severity</th>
+              <th>Cases</th>
+              <th>Response (mins)</th>
+              <th>CCTV / sqkm</th>
+              <th>Hotspots</th>
+            </tr>
+          </thead>
+          <tbody id="db-records-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. SQL Queries and Outputs -->
+    <section class="db-section">
+      <h2>4. SQL Queries and Execution Outputs</h2>
+      <p>Five key analytical and transactional SQL queries implemented in SafeHer:</p>
+
+      <div class="query-grid">
+        <div class="query-card">
+          <h3>Query 01: Multi-Table JOIN for Area Safety Score</h3>
+          <pre class="sql-console">SELECT s.state_name, c.category_name, sv.severity_name,
+       r.cctv_density_per_sqkm, r.avg_police_response_time_mins
+FROM safety_records r
+JOIN states_ut s ON r.state_id = s.state_id
+JOIN crime_categories c ON r.category_id = c.category_id
+JOIN severity_levels sv ON c.severity_id = sv.severity_id
+WHERE s.state_id = 1 AND c.category_id = 1;</pre>
+          <p class="dataset-note">Output: Maharashtra | Street Harassment &amp; Stalking | High | 22.50/sqkm | 9 mins</p>
+        </div>
+
+        <div class="query-card">
+          <h3>Query 02: Zone-Wise Crime &amp; CCTV Aggregation</h3>
+          <pre class="sql-console">SELECT s.state_name, s.zone,
+       ROUND(AVG(r.cctv_density_per_sqkm), 2) AS avg_cctv,
+       SUM(r.reported_cases) AS total_cases
+FROM safety_records r
+JOIN states_ut s ON r.state_id = s.state_id
+GROUP BY s.state_id, s.state_name, s.zone
+ORDER BY total_cases DESC;</pre>
+          <p class="dataset-note">Output: Uttar Pradesh (720 cases, 12.40 CCTV), Maharashtra (695 cases, 22.50 CCTV), Delhi NCT (680 cases, 31.00 CCTV)</p>
+        </div>
+
+        <div class="query-card">
+          <h3>Query 03: Live SOS Dispatch Logging</h3>
+          <pre class="sql-console">INSERT INTO sos_alerts (user_id, state_id, latitude, longitude, status)
+VALUES (101, 1, 17.659900, 75.906400, 'ACTIVE');</pre>
+          <p class="dataset-note">Output: 1 row affected; returns auto-incremented <code>sos_id</code> and triggers map pin.</p>
+        </div>
+
+        <div class="query-card">
+          <h3>Query 04: Crowdsourced SOS Hotspot Detection</h3>
+          <pre class="sql-console">SELECT ROUND(AVG(latitude), 6) AS lat, ROUND(AVG(longitude), 6) AS lng,
+       COUNT(*) AS active_alerts
+FROM sos_alerts
+WHERE status = 'ACTIVE'
+GROUP BY ROUND(latitude, 2), ROUND(longitude, 2)
+HAVING COUNT(*) &gt;= 2;</pre>
+          <p class="dataset-note">Output: Dynamically flags clusters where 2 or more active SOS alerts occur within the same sector.</p>
+        </div>
+
+        <div class="query-card">
+          <h3>Query 05: SLA Compliance Gap Analysis</h3>
+          <pre class="sql-console">SELECT s.state_name, c.category_name,
+       r.avg_police_response_time_mins AS actual_mins,
+       sv.target_response_sla_mins AS sla_mins,
+       (r.avg_police_response_time_mins - sv.target_response_sla_mins) AS sla_delay
+FROM safety_records r
+JOIN states_ut s ON r.state_id = s.state_id
+JOIN crime_categories c ON r.category_id = c.category_id
+JOIN severity_levels sv ON c.severity_id = sv.severity_id
+WHERE r.avg_police_response_time_mins &gt; sv.target_response_sla_mins;</pre>
+          <p class="dataset-note">Output: Identifies Uttar Pradesh (+5 mins delay) and West Bengal (+4 mins delay) exceeding target response SLA.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div><strong>SafeHer</strong> — Smart Women's Safety Platform</div>
+      <div>© 2026 SafeHer | Academic Integrated Project</div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

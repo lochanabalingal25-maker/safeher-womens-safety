@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeHer | Data Analysis</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div>
+          <h1>SafeHer</h1>
+          <span>Smart Women's Safety Platform</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home & Safety Tools</a></li>
+        <li><a href="database.html">Database</a></li>
+        <li><a href="analysis.html" class="active">Analysis</a></li>
+        <li><a href="team.html">Team</a></li>
+      </ul>
+      <a href="index.html#sos-hub" class="btn-nav-sos" style="text-decoration:none;">🚨 SOS ALERT</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="analysis-header" style="padding-top:40px;">
+      <span class="hero-label">SAFEHER EDA &amp; ANALYTICS</span>
+      <h1 class="page-heading">Exploratory Data Analysis</h1>
+      <p>Exploring women's safety-related data across 28 Indian States and UTs (2019–2026) alongside live database zone indicators.</p>
+    </header>
+
+    <!-- 1. Dataset Overview -->
+    <section class="analysis-section">
+      <h2>1. Dataset Overview</h2>
+      <div class="data-overview-grid">
+        <div class="overview-card"><h3>2,240</h3><p>Total Records</p></div>
+        <div class="overview-card"><h3>9</h3><p>Total Columns</p></div>
+        <div class="overview-card"><h3>28</h3><p>States / UTs</p></div>
+        <div class="overview-card"><h3>10</h3><p>Crime Categories</p></div>
+      </div>
+    </section>
+
+    <!-- 2. Live EDADV Zone Aggregation Chart (Powered by script.js / MySQL) -->
+    <section class="analysis-section">
+      <h2>2. Live Zone-Wise Safety Score &amp; CCTV Coverage (DBMS Aggregation)</h2>
+      <p class="analysis-description">Computed dynamically from <code>safety_records</code> (CCTV density, response SLA, and reported cases):</p>
+      <div class="card" style="margin-top:16px;">
+        <div id="zone-bars" class="bar-chart-container"></div>
+      </div>
+    </section>
+
+    <!-- 3. Dataset Description & Quality Summary -->
+    <section class="analysis-section">
+      <h2>3. Dataset Description &amp; Quality Summary</h2>
+      <div class="source-box">
+        <p><strong>Dataset Name:</strong> Smart Women's Safety Dataset (CSV • Accessed 29 November 2026 • Years 2019–2026)</p>
+        <p><strong>Data Quality:</strong> 0 Missing Values • 0 Duplicate Rows • 0 Duplicate Record IDs • 0 Negative Numeric Values (100% of 2,240 records retained).</p>
+      </div>
+    </section>
+
+
+<!-- 4. Static EDA Charts & Insights -->
+<section class="analysis-section">
+    <h2>4. Data Visualizations and Insights</h2>
+
+    <div class="eda-grid">
+
+        <article class="eda-card">
+            <h3>Chart 1: Reported Cases by Crime Category</h3>
+            <figure>
+                <img src="eda/chart_01_crime_category.png"
+                     alt="Reported cases by crime category"
+                     loading="lazy">
+            </figure>
+            <div class="insight-box">
+                <strong>Insight:</strong>
+                Cruelty by Husband or Relatives has the highest reported cases (162,986), followed by Catcalling and Street Harassment (145,430).
+            </div>
+        </article>
+
+        <article class="eda-card">
+            <h3>Chart 2: Reported Cases by State/UT</h3>
+            <figure>
+                <img src="eda/chart_02_state_cases.png"
+                     alt="Reported cases by State and UT"
+                     loading="lazy">
+            </figure>
+            <div class="insight-box">
+                <strong>Insight:</strong>
+                Uttar Pradesh has the highest total reported cases (71,795), followed by Rajasthan (62,763) and Maharashtra (62,524).
+            </div>
+        </article>
+
+        <article class="eda-card">
+            <h3>Chart 3: Year-wise Reported Cases</h3>
+            <figure>
+                <img src="eda/chart_03_year_trend.png"
+                     alt="Reported cases from 2019 to 2026"
+                     loading="lazy">
+            </figure>
+            <div class="insight-box">
+                <strong>Insight:</strong>
+                The highest total is recorded in 2025 (102,199), while 2019 has the lowest total (89,251).
+            </div>
+        </article>
+
+        <article class="eda-card">
+            <h3>Chart 4: Average Police Response Time</h3>
+            <figure>
+                <img src="eda/chart_04_response_time.png"
+                     alt="Average police response time by year"
+                     loading="lazy">
+            </figure>
+            <div class="insight-box">
+                <strong>Insight:</strong>
+                Overall average response time is 16.26 minutes, improving from 18.45 minutes in 2019 to 15.65 minutes in 2025.
+            </div>
+        </article>
+
+        <article class="eda-card">
+            <h3>Chart 5: Simulated SafeHer SOS Triggers</h3>
+            <figure>
+                <img src="eda/chart_05_simulated_sos.png"
+                     alt="Simulated SOS triggers by category"
+                     loading="lazy">
+            </figure>
+            <div class="insight-box">
+                <strong>Insight:</strong>
+                Cruelty by Husband or Relatives has the highest simulated SOS triggers (24,413), followed by Street Harassment (23,957).
+            </div>
+        </article>
+
+        <article class="eda-card">
+            <h3>Chart 6: Average CCTV Density by State/UT</h3>
+            <figure>
+                <img src="eda/chart_06_cctv_density.png"
+                     alt="Average CCTV density across States"
+                     loading="lazy">
+            </figure>
+            <div class="insight-box">
+                <strong>Insight:</strong>
+                Delhi has the highest average CCTV density at 125.47 per sq. km, followed by Jharkhand at 36.16.
+            </div>
+        </article>
+
+        <article class="eda-card">
+            <h3>Chart 7: Identified High-Risk Hotspots</h3>
+            <figure>
+                <img src="eda/chart_07_hotspots.png"
+                     alt="Identified high-risk hotspots"
+                     loading="lazy">
+            </figure>
+            <div class="insight-box">
+                <strong>Insight:</strong>
+                Maharashtra has the highest total identified high-risk hotspots (7,806), followed by Uttar Pradesh (7,633) and Bihar (7,287).
+            </div>
+        </article>
+
+        <article class="eda-card">
+            <h3>Chart 8: Correlation Heatmap</h3>
+            <figure>
+                <img src="eda/chart_08_correlation_heatmap.png"
+                     alt="Correlation heatmap"
+                     loading="lazy">
+            </figure>
+            <div class="insight-box">
+                <strong>Insight:</strong>
+                Reported cases and simulated SOS triggers show a positive correlation of 0.69; cases and high-risk hotspots correlate at 0.48.
+            </div>
+        </article>
+
+    </div>
+</section>
+
+
+  <script src="js/script.js"></script>
+</body>
+</html>
