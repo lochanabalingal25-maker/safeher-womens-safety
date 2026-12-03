@@ -19,3 +19,8 @@ Added users, trusted_contacts, sos_alerts, and self_defense_guides with ON DELET
 
 ## Area Safety Score Formula
 Weighted calculation combining CCTV density per sqkm, police SLA response time, hotspot count, and time-of-day risk factor.
+
+## Setup Instructions
+1. Run schema.sql in MySQL 8.0+
+2. Install dependencies with npm install
+3. Start backend with node server.js
