@@ -24,3 +24,8 @@ Weighted calculation combining CCTV density per sqkm, police SLA response time, 
 1. Run schema.sql in MySQL 8.0+
 2. Install dependencies with npm install
 3. Start backend with node server.js
+
+## Emergency Helplines Integrated
+- National Emergency: 112
+- Women Helpline: 1091 / 181
+- Cyber Crime Helpline: 1930
