@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeHer | Home & Live Safety Portal</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+  <!-- Dynamic High-Risk Zone Banner -->
+  <div id="unsafe-banner" class="unsafe-banner hidden" role="alert">
+    <div class="banner-content">
+      <span class="pulse-dot"></span>
+      <p id="unsafe-banner-text">
+        <strong>HIGH-RISK ZONE ALERT:</strong> Low CCTV density & delayed response SLA detected in your current sector.
+      </p>
+    </div>
+    <div class="banner-actions">
+      <button class="btn-banner-sos" onclick="triggerSOS()">Send SOS Now</button>
+      <button class="btn-banner-close" onclick="dismissBanner()" aria-label="Dismiss alert">✕</button>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div>
+          <h1>SafeHer</h1>
+          <span>Smart Women's Safety Platform</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home & Safety Tools</a></li>
+        <li><a href="database.html">Database</a></li>
+        <li><a href="analysis.html">Analysis</a></li>
+        <li><a href="team.html">Team</a></li>
+      </ul>
+      <button class="btn-nav-sos" onclick="triggerSOS()">🚨 SOS ALERT</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="hero-label">SMART WOMEN'S SAFETY PLATFORM</span>
+        <h2>Building a Safer Future with SafeHer</h2>
+        <p>
+          Explore women's safety through data analysis, BCNF database management, live GPS risk mapping, one-tap SOS alerts, and practical personal safety tools.
+        </p>
+        <div class="hero-cta">
+          <button class="btn-primary-sos" onclick="triggerSOS()">🚨 TRIGGER EMERGENCY SOS</button>
+          <a href="#live-map" class="btn-secondary">Live Risk Map</a>
+          <a href="analysis.html" class="btn-secondary">Explore Analysis</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card"><h3>2,240</h3><p>Total Records</p></div>
+          <div class="stat-card"><h3>28</h3><p>States / UTs</p></div>
+          <div class="stat-card"><h3>10</h3><p>Crime Categories</p></div>
+          <div class="stat-card"><h3>2019–26</h3><p>Year Coverage</p></div>
+        </div>
+      </div>
+
+      <div class="hero-image-card">
+        <img
+          src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80"
+          alt="Illustration representing women's safety"
+        />
+        <div class="floating-status-card">
+          <div class="status-header">
+            <span class="status-dot green" id="gps-dot"></span>
+            <strong id="gps-status-title">GPS Permission Pending</strong>
+          </div>
+          <p id="gps-coordinates">Fetching location... (Default: Solapur, MH)</p>
+          <small id="gps-zone-tag">Zone: West • Nearest Helpline: 112 / 1091</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Live GPS & Red-Alert Danger Zone Map -->
+    <section id="live-map" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>1. Live GPS & Risk-Zone Map</h2>
+          <p>Real-time Leaflet map showing your GPS location, illustrative high-risk zones, and active SOS pins.</p>
+        </div>
+
+        <div class="map-legend-bar">
+          <span><i class="legend-dot blue"></i> Your Live GPS Location</span>
+          <span><i class="legend-dot red"></i> Illustrative High-Risk Zone</span>
+          <span><i class="legend-dot amber"></i> Moderate Risk Zone</span>
+          <span><i class="legend-dot sos"></i> Active SOS Trigger Pin</span>
+          <button class="btn-outline-sm" onclick="centerMapOnUser()">🎯 Center on Me</button>
+        </div>
+
+        <div id="safeher-map" class="safeher-map"></div>
+        <p class="data-disclaimer">Demo note: Displayed hotspot markers and scores represent sample project data for academic demonstration.</p>
+      </div>
+    </section>
+
+    <!-- Section 2: SOS Hub & Trusted-Contact Manager -->
+    <section id="sos-hub" class="section bg-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>2. SOS & Trusted-Contact Hub</h2>
+          <p>Logs SOS events to MySQL (<code>sos_alerts</code>), drops a live map pin, and prepares a location SMS for your trusted contacts.</p>
+        </div>
+
+        <div class="sos-grid">
+          <div class="card sos-action-card">
+            <h3>One-Tap Emergency SOS</h3>
+            <p>Records an SOS event in the database, drops a pin on the map, and prepares a Google Maps location message.</p>
+
+            <div class="sos-button-wrapper">
+              <button id="main-sos-btn" class="big-sos-circle" onclick="triggerSOS()">
+                <span>SOS</span>
+                <small>TAP FOR HELP</small>
+              </button>
+            </div>
+
+            <div class="location-box">
+              <div>
+                <label>Current Coordinates</label>
+                <p id="sos-lat-lng">17.6599° N, 75.9064° E</p>
+              </div>
+              <button class="btn-outline-sm" onclick="detectLiveLocation()">📍 Refresh GPS</button>
+            </div>
+
+            <div id="sos-log-output" class="sos-log hidden"></div>
+          </div>
+
+          <div class="card guardian-card">
+            <div class="card-title-row">
+              <h3>Trusted Parent / Guardian Contacts</h3>
+              <span class="db-pill">MySQL: trusted_contacts</span>
+            </div>
+            <p>Add emergency contacts (stored in MySQL when online, or browser storage offline).</p>
+
+            <form id="guardian-form" class="guardian-form">
+              <input type="text" id="parent-name" placeholder="Name (e.g., Mom)" required />
+              <input type="tel" id="parent-phone" placeholder="Phone (+91 98XXXXXXXX)" required />
+              <select id="parent-relation">
+                <option value="Mother">Mother</option>
+                <option value="Father">Father</option>
+                <option value="Guardian">Guardian</option>
+                <option value="Sibling">Sibling</option>
+              </select>
+              <button type="submit" class="btn-primary">+ Add</button>
+            </form>
+
+            <ul id="guardian-list" class="guardian-list"></ul>
+
+            <div class="quick-message-box">
+              <label for="custom-parent-msg">Quick-Alert Message:</label>
+              <textarea id="custom-parent-msg" rows="2">URGENT: I feel unsafe on my current route. Track my live location immediately:</textarea>
+              <button class="btn-warn-full" onclick="sendDirectParentMessage()">
+                📩 Open Location Message to Primary Contact
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Area Safety Score & Hotspot Risk Predictor -->
+    <section id="safety-score" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>3. Area Safety Score & Hotspot Risk Predictor</h2>
+          <p>Calculates an educational safety indicator from CCTV density, police response time, and hotspot counts.</p>
+        </div>
+
+        <div class="score-grid">
+          <div class="card">
+            <h3>Select State / UT & Concern Category</h3>
+            <div class="form-group">
+              <label for="state-select">State / UT (<code>states_ut</code>)</label>
+              <select id="state-select" onchange="updateSafetyScore()"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="category-select">Concern Category (<code>crime_categories</code>)</label>
+              <select id="category-select" onchange="updateSafetyScore()"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="time-select">Time of Travel</label>
+              <select id="time-select" onchange="updateSafetyScore()">
+                <option value="day">Daytime (06:00 AM – 06:00 PM)</option>
+                <option value="evening">Evening (06:00 PM – 09:30 PM)</option>
+                <option value="night" selected>Late Night (09:30 PM – 05:00 AM)</option>
+              </select>
+            </div>
+
+            <button class="btn-secondary full-width" onclick="simulateUnsafeArea()">
+              ⚠️ Simulate Entering Unsafe Hotspot
+            </button>
+          </div>
+
+          <div class="card score-display-card">
+            <div class="score-top">
+              <div>
+                <span id="risk-badge" class="risk-badge moderate">MODERATE RISK</span>
+                <h3 id="selected-area-title">Maharashtra — Street Harassment & Stalking</h3>
+              </div>
+              <div class="score-circle" id="score-circle">
+                <span id="safety-score-value">64</span>
+                <small>/ 100</small>
+              </div>
+            </div>
+
+            <div class="metrics-row">
+              <div class="metric-box"><span>CCTV Density</span><strong id="metric-cctv">22.5 / sqkm</strong></div>
+              <div class="metric-box"><span>Avg Response</span><strong id="metric-response">9 mins</strong></div>
+              <div class="metric-box"><span>Target SLA</span><strong id="metric-sla">10 mins</strong></div>
+              <div class="metric-box"><span>Helpline</span><strong id="metric-helpline">1091</strong></div>
+            </div>
+
+            <div class="precaution-box">
+              <h4>🛡️ Recommended Precaution Guideline</h4>
+              <p id="precaution-text">Stay on well-lit main roads, avoid isolated shortcuts, and share your live trip status with trusted contacts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Personal Safety Toolkit -->
+    <section id="personal-safety" class="section bg-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>4. Personal Safety Toolkit</h2>
+          <p>Quick location sharing, timed check-in reminders, national emergency helplines, and safer-travel checklists.</p>
+        </div>
+
+        <div class="safety-tools-grid">
+          <article class="card safety-tool-card">
+            <div class="tool-icon">📍</div>
+            <h3>Share My Location</h3>
+            <p>Generate a Google Maps link for your current GPS coordinates and share it via your device.</p>
+            <button class="btn-primary" type="button" onclick="shareCurrentLocation()">Share current location</button>
+            <p class="dataset-note" id="share-status">Location sharing happens only when you choose a contact or app.</p>
+          </article>
+
+          <article class="card safety-tool-card">
+            <div class="tool-icon">⏱️</div>
+            <h3>Safety Check-in Reminder</h3>
+            <p>Set a countdown timer to remind you to check in with a trusted contact after arriving.</p>
+            <div class="checkin-controls">
+              <label for="checkin-minutes">Remind in</label>
+              <select id="checkin-minutes">
+                <option value="5">5 minutes</option>
+                <option value="10" selected>10 minutes</option>
+                <option value="15">15 minutes</option>
+                <option value="30">30 minutes</option>
+              </select>
+              <button class="btn-primary" type="button" id="start-checkin" onclick="startCheckIn()">Start</button>
+              <button class="btn-outline-sm" type="button" id="cancel-checkin" onclick="cancelCheckIn()" disabled>Cancel</button>
+            </div>
+            <p class="checkin-status" id="checkin-status">No reminder is running.</p>
+          </article>
+
+          <article class="card safety-tool-card">
+            <div class="tool-icon">☎️</div>
+            <h3>Emergency Helplines (India)</h3>
+            <ul class="helpline-list">
+              <li><span>National Emergency Response</span><a href="tel:112">112</a></li>
+              <li><span>Women Helpline (All India)</span><a href="tel:1091">1091</a></li>
+              <li><span>Women Support / Domestic Abuse</span><a href="tel:181">181</a></li>
+              <li><span>Cybercrime Helpline</span><a href="tel:1930">1930</a></li>
+            </ul>
+          </article>
+
+          <article class="card safety-tool-card">
+            <div class="tool-icon">🧭</div>
+            <h3>Safer-Travel Checklist</h3>
+            <ul class="checklist-list">
+              <li>Share your planned route and expected arrival with someone you trust.</li>
+              <li>Prefer well-lit, populated roads and verified public transport.</li>
+              <li>Verify vehicle registration numbers before boarding a cab or auto.</li>
+              <li>Keep your phone charged and emergency speed-dial accessible.</li>
+              <li>Move toward a staffed public shop or police booth if uncomfortable.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Project Overview & Quick Navigation -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>5. Explore Academic Modules</h2>
+          <p>Navigate to the full DBMS schema, EDA visualizations, and team details.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Database Management (BCNF)</h3>
+            <p>Inspect the 10-table normalized MySQL schema, Entity-Relationship structure, live records, and SQL queries.</p>
+            <a href="database.html" class="text-link">Explore Database →</a>
+          </div>
+          <div class="feature-card">
+            <h3>Exploratory Data Analysis</h3>
+            <p>Examine all 8 analytical charts covering 2,240 records across 28 States/UTs (2019–2026).</p>
+            <a href="analysis.html" class="text-link">Explore Analysis →</a>
+          </div>
+          <div class="feature-card">
+            <h3>Project Team</h3>
+            <p>Meet the student team behind the SafeHer integrated FSD, DBMS, and EDADV project.</p>
+            <a href="team.html" class="text-link">Meet the Team →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div><strong>SafeHer</strong> — Smart Women's Safety Platform (Academic Integrated Project)</div>
+      <div>Emergency: <strong>112</strong> | Women Helpline: <strong>1091 / 181</strong> | Cyber Crime: <strong>1930</strong></div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
